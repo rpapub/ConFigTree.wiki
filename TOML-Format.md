@@ -1,3 +1,5 @@
+<!-- TOML Format -->
+<!-- Summary: Detailed contract for TOML inputs, including section naming, metadata overrides, scalar typing, and asset/reference handling. -->
 [//]: # (TOML Format)
 
 ConFigTree reads `.toml` files where each top-level table represents one config section.
@@ -51,15 +53,17 @@ An asset property uses the `{ assetName, folder }` wrapper:
 QueueName = { assetName = "cfgtree_queue_name", folder = "CPMForge", description = "Input queue name" }
 ```
 
-Asset properties are typed as `OrchestratorAsset<T>` in the generated class. Add `valueType` to specify the C# type (`string`, `int`, `bool`); defaults to `object`.
+Add `valueType` to specify the emitted C# type (`string`, `int`, or `bool`, case-insensitive); anything else — including a missing `valueType` — emits `object?`. The runtime XAML snippet does the Orchestrator fetch and the typed cast.
 
 ## `_TargetType` directive
 
-A key named `_TargetType` inside a section maps the generated class to an external type via a `ToXxx()` method. The key is excluded from code generation.
+A key named `_TargetType` (case-**sensitive** — exact match required) inside a section maps the generated class to an external type via a `ToXxx()` method. The key is excluded from code generation.
+
+> In `.xlsx` the same directive is matched case-insensitively; in TOML it must be written exactly as `_TargetType`.
 
 ```toml
 [Sap]
-_TargetType        = "DHL.ITS.RPAForge.SAP.SapConfig"
+_TargetType        = "CPMForge.SAP.SapConfig"
 Language           = "DE"
 MultiLogonOption   = "Single"
 SapLogonDescription = ""
@@ -68,8 +72,8 @@ SapLogonDescription = ""
 Generates:
 
 ```csharp
-public DHL.ITS.RPAForge.SAP.SapConfig ToSapConfig() =>
-    new DHL.ITS.RPAForge.SAP.SapConfig
+public CPMForge.SAP.SapConfig ToSapConfig() =>
+    new CPMForge.SAP.SapConfig
     {
         Language           = string.IsNullOrEmpty(Language)           ? "DE"     : Language,
         MultiLogonOption   = string.IsNullOrEmpty(MultiLogonOption)   ? "Single" : MultiLogonOption,
@@ -98,10 +102,10 @@ Timeout = 10
 ```toml
 [_meta]
 rootClassName = "SapLibConfig"
-namespace     = "DHL.ITS.RPAForge.SAP"
+namespace     = "CPMForge.SAP"
 
 [Sap]
-_TargetType          = "DHL.ITS.RPAForge.SAP.SapConfig"
+_TargetType          = "CPMForge.SAP.SapConfig"
 Language             = "DE"
 MultiLogonOption     = "Single"
 SapLogonDescription  = ""
