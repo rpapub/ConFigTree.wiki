@@ -20,6 +20,9 @@ A sheet named `_Meta` is excluded from code generation and read as key/value set
 | `outputFilename` | `InvoicingConfig` | Downloaded filename (no extension) |
 | `dotnetVersion` | `net8` | `net6` or `net8` |
 | `xmlDocComments` | `true` | Enable XML doc comments |
+| `generateToString` | `true` | Emit a `ToString()` override listing all properties |
+| `generateToJson` | `true` | Emit a `ToJson()` method using `System.Text.Json` |
+| `generatePristine` | `true` | Emit an `IsPristine` property that checks drift from defaults |
 | `generateLoader` | `false` | Include `Load()` method |
 | `generateReadonly` | `true` | Generate readonly properties |
 | `uipathVariableName` | `out_InvoicingConfig` | UiPath variable name in XAML snippet |
@@ -204,9 +207,3 @@ Any other row starting with `_` is skipped silently.
 - **Column header matching is case-insensitive.** `DataType`, `datatype`, `DATATYPE` all work. Same for `ValueType` and `_TargetType`.
 - **Empty cells default to `string` with no initializer** — handy for properties that will be filled at runtime.
 - **Asset sheets don't load from the DataTable.** Their values come from Orchestrator, not the Excel row.
-
-## See also
-
-- [[TOML Format|TOML-Format]] — same concepts for `.toml` inputs
-- [[Why Typed Config|Why-Typed-Config]] — why strong typing matters for RPA config
-- [[XAML Snippet|XAML-Snippet]] — how assets are fetched at runtime
